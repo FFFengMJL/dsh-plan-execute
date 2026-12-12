@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ModelCatalog } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
 import {
   defaultEffort,
   effortLabel,

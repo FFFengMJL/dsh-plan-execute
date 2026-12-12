@@ -2,7 +2,7 @@
 import type { ComponentType } from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ModelCatalog } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
 import { apply } from '../src/client/index.js'
 import { PresetStore, type PresetView } from '../src/client/presets.js'
 import type { OperationPhase, OperationState, StageApprovalRequest } from '../src/protocol.js'
@@ -100,7 +100,7 @@ async function mount(options: MountOptions = {}) {
     locale: { register: () => () => {}, bind: () => t },
     remote: {
       $mount: async () => () => {},
-      session: { modelCatalog },
+      models: { catalog: modelCatalog },
     },
     get: (key: string) => key === 'remote.planExecute' ? gateway : undefined,
     // By default the panel test composes without Settings or the command

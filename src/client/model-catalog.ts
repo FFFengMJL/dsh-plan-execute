@@ -2,8 +2,8 @@ import type {
   ModelCatalog,
   ModelCatalogModel,
   ModelReasoningEffort,
-  ModelSelection,
-} from '@deepseek-ai/dsh-api-remotes/client'
+} from '@deepseek-ai/dsh-api-settings-controller/types'
+import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
 
 /** How far the execution-options form got loading the Host model catalog. */
 export type CatalogPhase = 'loading' | 'ready' | 'error' | 'timeout'

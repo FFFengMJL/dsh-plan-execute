@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Session } from '@deepseek-ai/dsh-session'
+import type { Session } from '@deepseek-ai/dsh-session-store'
+import { createSession } from './create-session.js'
 import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@deepseek-ai/dsh-compaction'
 import { compactableRangeBeforePendingBatch } from '../src/range.js'
 
@@ -44,8 +45,8 @@ function appendToolResult(session: Session, id: string): void {
   })
 }
 
-function baseSession(): Session {
-  const session = Session.create('session-range')
+async function baseSession(): Promise<Session> {
+  const session = await createSession('session-range')
   append(session, 'system/message', {
     turn: 1,
     step: 1,
@@ -60,8 +61,8 @@ function baseSession(): Session {
 }
 
 describe('compactable range over a real Session', () => {
-  it('stops before the pending approval batch and keeps every completed pair', () => {
-    const session = baseSession()
+  it('stops before the pending approval batch and keeps every completed pair', async () => {
+    const session = await baseSession()
     appendToolCall(session, 'call-1')
     appendToolResult(session, 'call-1')
     appendToolCall(session, 'call-2')
@@ -76,8 +77,8 @@ describe('compactable range over a real Session', () => {
     expect(toolPairingBalancedAfter(session, session.surface.nodes.at(-1)!)).toBe(false)
   })
 
-  it('keeps a parallel batch together', () => {
-    const session = baseSession()
+  it('keeps a parallel batch together', async () => {
+    const session = await baseSession()
     append(session, 'assistant/message', {
       turn: 1,
       step: 1,
@@ -96,8 +97,8 @@ describe('compactable range over a real Session', () => {
     expect(toolPairingBalancedAfter(session, range!.end)).toBe(true)
   })
 
-  it('returns null when only the system message precedes the pending batch', () => {
-    const session = Session.create('session-empty')
+  it('returns null when only the system message precedes the pending batch', async () => {
+    const session = await createSession('session-empty')
     append(session, 'system/message', {
       turn: 1,
       step: 1,
@@ -107,8 +108,8 @@ describe('compactable range over a real Session', () => {
     expect(compactableRangeBeforePendingBatch(session)).toBeNull()
   })
 
-  it('rejects a surface whose tail is already balanced', () => {
-    const session = baseSession()
+  it('rejects a surface whose tail is already balanced', async () => {
+    const session = await baseSession()
     appendToolCall(session, 'call-1')
     appendToolResult(session, 'call-1')
     expect(() => compactableRangeBeforePendingBatch(session)).toThrow('approval-not-pending')

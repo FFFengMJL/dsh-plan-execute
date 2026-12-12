@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { ModelCatalog } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
 import { describeError } from './describe.js'
 import { CATALOG_LOAD_TIMEOUT_MS, type CatalogLoad } from './model-catalog.js'
 

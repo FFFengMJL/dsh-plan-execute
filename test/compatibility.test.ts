@@ -13,39 +13,45 @@ interface Manifest {
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const manifest = JSON.parse(readFileSync(`${root}package.json`, 'utf8')) as Manifest
-const target = '0.2.2-rc.3'
-const supported = '>=0.2.2-rc.2 <0.2.3-0'
+const target = '0.3.0-rc.1'
+const supported = '>=0.3.0-rc.1 <0.3.1-0'
 
 describe('DSH compatibility metadata', () => {
   it.each([
-    ['0.2.2-rc.1', false], ['0.2.2-rc.2', true], ['0.2.2-rc.3', true],
-    ['0.2.2-rc.99', true], ['0.2.2', true], ['0.2.3-rc.1', false], ['0.2.3', false],
+    ['0.2.2-rc.3', false], ['0.2.2', false], ['0.3.0-rc.0', false],
+    [target, true], ['0.3.0-rc.2', true], ['0.3.0', true],
+    ['0.3.1-0', false], ['0.3.1-rc.1', false], ['0.3.1', false],
   ])('checks runtime admission for %s', (version, admitted) => {
     expect(satisfies(version as string, manifest.engines.dsh, { includePrerelease: true })).toBe(admitted)
   })
   it('separates the admitted release line from verified releases', () => {
     expect(manifest.engines.dsh).toBe(supported)
-    expect(manifest.dsh.compatibility.dshReleases[target]).toBe('compatible')
+    expect(manifest.dsh.compatibility.dshReleases).toEqual({ [target]: 'compatible' })
   })
 
   it('bounds every DSH peer to the supported release line', () => {
+    expect(manifest.peerDependencies['@deepseek-ai/dsh-api-settings-controller']).toBe(supported)
     const dshPeers = Object.entries(manifest.peerDependencies)
       .filter(([name]) => name.startsWith('@deepseek-ai/dsh'))
     expect(dshPeers.length).toBeGreaterThan(10)
     for (const [name, range] of dshPeers) expect(range, name).toBe(supported)
   })
 
-  it('pins the Cordis and Schemastery peers to the verified lines', () => {
-    expect(manifest.peerDependencies['@deepseek-ai/cordis']).toBe('~4.1.0')
-    expect(manifest.peerDependencies['@deepseek-ai/schemastery']).toBe('~3.19.0')
+  it.each(['peerDependencies', 'devDependencies'] as const)('checks shared versions in %s', (section) => {
+    expect(manifest[section]).toMatchObject({
+      '@deepseek-ai/cordis': '~4.2.0',
+      '@deepseek-ai/schemastery': '~3.20.0',
+      react: '^19.3.0',
+      'react-dom': '^19.3.0',
+      zod: '4.6.6',
+    })
   })
 
   it('pins devDependencies to the verified release', () => {
+    expect(manifest.devDependencies['@deepseek-ai/dsh-api-settings-controller']).toBe(target)
     const dshDev = Object.entries(manifest.devDependencies)
       .filter(([name]) => name.startsWith('@deepseek-ai/dsh'))
     expect(dshDev.length).toBeGreaterThan(10)
     for (const [name, range] of dshDev) expect(range, name).toBe(target)
-    expect(manifest.devDependencies['@deepseek-ai/cordis']).toBe('~4.1.0')
-    expect(manifest.devDependencies['@deepseek-ai/schemastery']).toBe('~3.19.0')
   })
 })

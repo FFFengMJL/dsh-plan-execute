@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import type { Context } from '@deepseek-ai/cordis'
-import type { ModelCatalog, ModelSelection, SessionId } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
+import type { ModelSelection, SessionId } from '@deepseek-ai/dsh-api-remotes/client'
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
@@ -975,7 +976,7 @@ const CLIENT_CONTRIBUTION = {
   ],
 }
 
-export const inject = ['slots', 'locale', 'remote', 'remote.session']
+export const inject = ['slots', 'locale', 'remote', 'remote.models']
 
 export async function apply(ctx: Context): Promise<void> {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), `${PACKAGE_NAME}: dictionaries`)
@@ -988,7 +989,7 @@ export async function apply(ctx: Context): Promise<void> {
   if (gateway === undefined) throw new Error(`${PACKAGE_NAME}: Host Remote namespace is unavailable`)
 
   const remote = ctx.remote
-  const loadCatalog = async (): Promise<ModelCatalog> => unwrap(await remote.session.modelCatalog())
+  const loadCatalog = async (): Promise<ModelCatalog> => unwrap(await remote.models.catalog())
   const presets = new PresetStore()
   const settingsT = ctx.locale.bind(SETTINGS_NS)
 

@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
-import { Session } from '@deepseek-ai/dsh-session'
+import type { Session } from '@deepseek-ai/dsh-session-store'
+import { createSession } from './create-session.js'
 import type { AskUserQuestionAnswer, AskUserQuestionRequest } from '@deepseek-ai/dsh-user-questions'
 import { PlanExecuteGateway } from '../src/index.js'
 import type { StageApprovalRequest } from '../src/protocol.js'
@@ -29,8 +30,8 @@ function append(session: Session, type: string, data: unknown, intent?: Record<s
   return event.seq
 }
 
-function sessionWithPendingPlan(): Session {
-  const session = Session.create(SESSION_ID)
+async function sessionWithPendingPlan(): Promise<Session> {
+  const session = await createSession(SESSION_ID)
   append(session, 'system/message', {
     turn: 1, step: 1, message: message('system', [{ type: 'text', text: 'system' }], { kind: 'system-prompt' }),
   })
@@ -122,7 +123,7 @@ function harness(session: Session) {
 
 describe('approval scenario over a real Session', () => {
   it('compacts the balanced prefix, selects the requested model and effort, then releases', async () => {
-    const session = sessionWithPendingPlan()
+    const session = await sessionWithPendingPlan()
     const h = harness(session)
     const before = [...session.surface.nodes]
     expect(before).toHaveLength(5)
@@ -162,7 +163,7 @@ describe('approval scenario over a real Session', () => {
   })
 
   it('performs no compaction or model change when the native review is declined', async () => {
-    const session = sessionWithPendingPlan()
+    const session = await sessionWithPendingPlan()
     const h = harness(session)
     const before = [...session.surface.nodes]
 

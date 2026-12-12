@@ -133,7 +133,7 @@ const ctx = {
   locale: { register: () => () => {}, bind: () => t },
   remote: {
     $mount: async () => () => {},
-    session: { modelCatalog: async () => ({ ok: true as const, value: catalog }) },
+    models: { catalog: async () => ({ ok: true as const, value: catalog }) },
   },
   get: (key: string) => key === 'remote.planExecute' ? gateway : undefined,
   inject: () => ({}),
