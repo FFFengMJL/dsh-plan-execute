@@ -135,7 +135,7 @@ const ctx = {
     $mount: async () => () => {},
     models: { catalog: async () => ({ ok: true as const, value: catalog }) },
   },
-  get: (key: string) => key === 'remote.planExecute' ? gateway : undefined,
+  get: (key: string) => key === 'remote:planExecute' ? gateway : undefined,
   inject: () => ({}),
   slots: {
     inject: (_name: string, factory: () => unknown) => factory(),

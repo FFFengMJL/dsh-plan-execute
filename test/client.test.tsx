@@ -102,7 +102,7 @@ async function mount(options: MountOptions = {}) {
       $mount: async () => () => {},
       models: { catalog: modelCatalog },
     },
-    get: (key: string) => key === 'remote.planExecute' ? gateway : undefined,
+    get: (key: string) => key === 'remote:planExecute' ? gateway : undefined,
     // By default the panel test composes without Settings or the command
     // surface; the optional children simply never activate.
     inject: (_deps: readonly string[], callback: (child: Record<string, unknown>) => unknown) => {

@@ -976,7 +976,7 @@ const CLIENT_CONTRIBUTION = {
   ],
 }
 
-export const inject = ['slots', 'locale', 'remote', 'remote.models']
+export const inject = ['slots', 'locale', 'remote', 'remote:models']
 
 export async function apply(ctx: Context): Promise<void> {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), `${PACKAGE_NAME}: dictionaries`)
@@ -985,7 +985,7 @@ export async function apply(ctx: Context): Promise<void> {
   const disposeRemote = await ctx.remote.$mount(CLIENT_CONTRIBUTION)
   ctx.effect(() => disposeRemote, `${PACKAGE_NAME}: remote contribution`)
 
-  const gateway = ctx.get(`remote.${SERVICE_KEY}`) as PlanExecuteRemote | undefined
+  const gateway = ctx.get(`remote:${SERVICE_KEY}`) as PlanExecuteRemote | undefined
   if (gateway === undefined) throw new Error(`${PACKAGE_NAME}: Host Remote namespace is unavailable`)
 
   const remote = ctx.remote

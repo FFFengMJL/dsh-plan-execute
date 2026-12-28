@@ -4,8 +4,8 @@
 
 - 本仓库是 DSH 计划审核扩展：Host 入口在 [`src/index.ts`](<src/index.ts>)，Web client 在 [`src/client/index.tsx`](<src/client/index.tsx>)；面向使用者的说明见 [`README.md`](README.md)。
 - The Host entry is [`src/index.ts`](<src/index.ts>); the Web client is [`src/client/index.tsx`](<src/client/index.tsx>). User-facing behavior is documented in [`README.md`](README.md).
-- 运行时仅允许 DSH `>=0.3.0-rc.1 <0.3.1-0`；DSH 开发依赖和兼容记录仅对应 `0.3.0-rc.1`。允许加载不代表已实测；扩展版本范围前须核对和测试消费的 API。
-- Runtime admission is DSH `>=0.3.0-rc.1 <0.3.1-0`; DSH development dependencies and the compatibility record target only `0.3.0-rc.1`. Admission is not verification; audit and test consumed APIs before widening the range.
+- 运行时仅允许 DSH `>=0.4.0-rc.1 <0.4.1-0`；DSH 开发依赖和兼容记录仅对应 `0.4.0-rc.1`。允许加载不代表已实测；扩展版本范围前须核对和测试消费的 API。
+- Runtime admission is DSH `>=0.4.0-rc.1 <0.4.1-0`; DSH development dependencies and the compatibility record target only `0.4.0-rc.1`. Admission is not verification; audit and test consumed APIs before widening the range.
 
 ## 关键集成约定 / Integration contracts
 
@@ -17,8 +17,8 @@
 - [`src/range.ts`](<src/range.ts>) uses Compaction's tool-pairing helpers. Compact only a safe prefix before the pending approval batch; never include the plan or unfinished tool call, and never silently continue after compaction failure.
 - 修改 Typert endpoint、wire schema 或 type symbol 时，同时核对 [`src/typert.ts`](<src/typert.ts>) 与 [`src/client/index.tsx`](<src/client/index.tsx>) 的 client contribution，保持 Host/client 描述符一致。
 - When changing Typert endpoints, wire schemas, or type symbols, update and cross-check both [`src/typert.ts`](<src/typert.ts>) and the client contribution in [`src/client/index.tsx`](<src/client/index.tsx>).
-- 客户端通过 `remote.models.catalog()` 获取模型目录，`inject` 必须显式包含 `'remote.models'`，不能只声明 `'remote'`。目录类型来自 `@deepseek-ai/dsh-api-settings-controller/types`，即使只导入类型也要保留该包的 peer 与开发依赖。
-- The client calls `remote.models.catalog()` and must explicitly include `'remote.models'` in `inject`, not just `'remote'`. Keep `@deepseek-ai/dsh-api-settings-controller` as both a peer and a development dependency even though its `/types` imports are type-only.
+- 客户端通过 `remote.models.catalog()` 获取模型目录，`inject` 必须显式包含 `'remote:models'`，不能只声明 `'remote'`。目录类型来自 `@deepseek-ai/dsh-api-settings-controller/types`，即使只导入类型也要保留该包的 peer 与开发依赖。
+- The client calls `remote.models.catalog()` and must explicitly include `'remote:models'` in `inject`, not just `'remote'`. Keep `@deepseek-ai/dsh-api-settings-controller` as both a peer and a development dependency even though its `/types` imports are type-only.
 - 自定义模型经 `sessionController.selectModel()` 设置；该公开 API 会异步尝试保存 Host 默认模型，失败只记日志。保持 UI 提示准确，不要增加隐式恢复或静默修改默认值的逻辑。思考等级必须来自模型目录，只有显式选择才传递 `reasoningEffort`。
 - Custom models use `sessionController.selectModel()`, which asynchronously attempts to save the Host default (failures are only logged). Keep the UI disclosure accurate; do not add hidden restoration or default changes. Reasoning effort must come from the catalog, and `reasoningEffort` is sent only after an explicit choice.
 - 执行选项面板使用 `react-dom` portal 挂载到 `document.body`，以逃离原生审批卡片的 `overflow:hidden`；不要用提高 z-index 或修改 DSH 生成样式代替 portal。面板必须受视口约束、可内部滚动，并在关闭时恢复触发按钮焦点。
@@ -59,8 +59,8 @@ pnpm release:pack
 - The `release:pack` script in [`package.json`](<package.json>) calls [`scripts/create-release-package.mjs`](<scripts/create-release-package.mjs>) to create one `.tgz` and matching `.sha256` under ignored `.release/`, then verifies digest/basename locally. Release CI also runs `sha256sum -c` before creating a draft. `release:pack` requires a prior build and fails loudly when the `lib/` entry points are missing.
 - 自动化测试、浏览器 fixture 和 tarball 检查不代表真实 DSH Web GUI 已验证。`lib/` 是生成产物并被 [`.gitignore`](<.gitignore>) 忽略；[`package.json`](<package.json>) 的 `files` 控制 tarball 内容，勿把 maintainer scripts 或 [`AGENTS.md`](<AGENTS.md>) 打进包。
 - Automated tests and tarball inspection are not live DSH GUI validation. `lib/` is generated and ignored by [`.gitignore`](<.gitignore>); [`package.json`](<package.json>)'s `files` controls the tarball, and maintainer scripts / [`AGENTS.md`](<AGENTS.md>) must stay out.
-- 依赖变更后用 pnpm 更新 [`pnpm-lock.yaml`](<pnpm-lock.yaml>)，并保留 [`pnpm-workspace.yaml`](<pnpm-workspace.yaml>) 中 `0.3.0-rc.1` 依赖所需的精确 release-age 排除项；不要用通配方式关闭供应链策略。CI 以 `--frozen-lockfile` 安装，锁文件过期会直接失败。
-- After dependency changes, update [`pnpm-lock.yaml`](<pnpm-lock.yaml>) with pnpm and preserve the exact release-age exclusions for the `0.3.0-rc.1` dependencies in [`pnpm-workspace.yaml`](<pnpm-workspace.yaml>); do not disable supply-chain policy with broad patterns. CI installs with `--frozen-lockfile`, so a stale lockfile fails loudly.
+- 依赖变更后用 pnpm 更新 [`pnpm-lock.yaml`](<pnpm-lock.yaml>)，并保留 [`pnpm-workspace.yaml`](<pnpm-workspace.yaml>) 中已有的精确 release-age 排除项；不要用通配方式关闭供应链策略。CI 以 `--frozen-lockfile` 安装，锁文件过期会直接失败。
+- After dependency changes, update [`pnpm-lock.yaml`](<pnpm-lock.yaml>) with pnpm and preserve the existing exact release-age exclusions in [`pnpm-workspace.yaml`](<pnpm-workspace.yaml>); do not disable supply-chain policy with broad patterns. CI installs with `--frozen-lockfile`, so a stale lockfile fails loudly.
 
 ## 公开仓库与发布 / Public repository and releases
 
