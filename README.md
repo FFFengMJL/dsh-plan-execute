@@ -113,9 +113,9 @@ Preset and temporary custom models and efforts all go through DSH's public `sess
 
 ## 兼容性与发布状态 | Compatibility and release status
 
-插件 `0.4.0` 仅支持 DSH `>=0.4.0-rc.1 <0.4.1-0`。DSH `0.3.0-rc.1` 至 `0.3.0` 请保留插件 `v0.3.0`。仍在使用 DSH `0.2.2-rc.2` 至 `0.2.2` 的用户请保留插件 `v0.2.4`。本版的 DSH 开发依赖和兼容记录均仅对应 `0.4.0-rc.1`。后续 `0.4.0` RC 和正式版允许加载，但不代表已验证。自动检查不能替代真实 GUI、压缩后端或模型调用验收。
+插件 `0.4.0` 仅支持 DSH `>=0.4.0-rc.1 <0.5.0-0`。DSH `0.3.0-rc.1` 至 `0.3.0` 请保留插件 `v0.3.0`。仍在使用 DSH `0.2.2-rc.2` 至 `0.2.2` 的用户请保留插件 `v0.2.4`。本版的 DSH 开发依赖和兼容记录均仅对应 `0.4.0-rc.1`。后续 `0.4.x` 预发布版和正式版允许加载，但不代表已验证。自动检查不能替代真实 GUI、压缩后端或模型调用验收。
 
-Plugin `0.4.0` requires DSH `>=0.4.0-rc.1 <0.4.1-0`. For DSH `0.3.0-rc.1` through `0.3.0`, keep plugin `v0.3.0`. If you still use DSH `0.2.2-rc.2` through `0.2.2`, keep plugin `v0.2.4`. The DSH development dependencies and compatibility record target only `0.4.0-rc.1`. Later `0.4.0` RCs and the stable release are admitted, not necessarily verified. Automated checks do not replace live GUI, summarizer, or model-call testing.
+Plugin `0.4.0` requires DSH `>=0.4.0-rc.1 <0.5.0-0`. For DSH `0.3.0-rc.1` through `0.3.0`, keep plugin `v0.3.0`. If you still use DSH `0.2.2-rc.2` through `0.2.2`, keep plugin `v0.2.4`. The DSH development dependencies and compatibility record target only `0.4.0-rc.1`. Later `0.4.x` prereleases and stable releases are admitted, not necessarily verified. Automated checks do not replace live GUI, summarizer, or model-call testing.
 
 ## 发布与分发 | Release and distribution
 

@@ -4,8 +4,8 @@
 
 - 本仓库是 DSH 计划审核扩展：Host 入口在 [`src/index.ts`](<src/index.ts>)，Web client 在 [`src/client/index.tsx`](<src/client/index.tsx>)；面向使用者的说明见 [`README.md`](README.md)。
 - The Host entry is [`src/index.ts`](<src/index.ts>); the Web client is [`src/client/index.tsx`](<src/client/index.tsx>). User-facing behavior is documented in [`README.md`](README.md).
-- 运行时仅允许 DSH `>=0.4.0-rc.1 <0.4.1-0`；DSH 开发依赖和兼容记录仅对应 `0.4.0-rc.1`。允许加载不代表已实测；扩展版本范围前须核对和测试消费的 API。
-- Runtime admission is DSH `>=0.4.0-rc.1 <0.4.1-0`; DSH development dependencies and the compatibility record target only `0.4.0-rc.1`. Admission is not verification; audit and test consumed APIs before widening the range.
+- 运行时仅允许 DSH `>=0.4.0-rc.1 <0.5.0-0`；DSH 开发依赖和兼容记录仅对应 `0.4.0-rc.1`。允许加载不代表已实测；扩展版本范围前须核对和测试消费的 API。
+- Runtime admission is DSH `>=0.4.0-rc.1 <0.5.0-0`; DSH development dependencies and the compatibility record target only `0.4.0-rc.1`. Admission is not verification; audit and test consumed APIs before widening the range.
 
 ## 关键集成约定 / Integration contracts
 

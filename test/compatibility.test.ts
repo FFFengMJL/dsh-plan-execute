@@ -14,13 +14,14 @@ interface Manifest {
 const root = fileURLToPath(new URL('..', import.meta.url))
 const manifest = JSON.parse(readFileSync(`${root}package.json`, 'utf8')) as Manifest
 const target = '0.4.0-rc.1'
-const supported = '>=0.4.0-rc.1 <0.4.1-0'
+const supported = '>=0.4.0-rc.1 <0.5.0-0'
 
 describe('DSH compatibility metadata', () => {
   it.each([
     ['0.3.0-rc.1', false], ['0.3.0', false], ['0.4.0-rc.0', false],
     [target, true], ['0.4.0-rc.2', true], ['0.4.0', true],
-    ['0.4.1-0', false], ['0.4.1-rc.1', false], ['0.4.1', false],
+    ['0.4.1-0', true], ['0.4.1-rc.1', true], ['0.4.1', true], ['0.4.9', true],
+    ['0.5.0-0', false], ['0.5.0-alpha.1', false], ['0.5.0', false],
   ])('checks runtime admission for %s', (version, admitted) => {
     expect(satisfies(version as string, manifest.engines.dsh, { includePrerelease: true })).toBe(admitted)
   })
